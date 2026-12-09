@@ -148,7 +148,8 @@ def generar_apple():
         z.writestr("manifest.json", manifiesto)
         z.writestr("signature", firma)
     print(f"Apple Wallet: {salida} listo.")
-    return "boda.pkpass"
+    # ?v= evita que el teléfono descargue una copia vieja tras un cambio
+    return f"boda.pkpass?v={int(time.time())}"
 
 
 # =====================================================================
