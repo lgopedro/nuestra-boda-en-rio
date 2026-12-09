@@ -116,7 +116,6 @@ body.bloqueo{overflow:hidden}
 .musica[hidden]{display:none}
 .musica svg{width:20px;height:20px}
 .musica .off{display:none}.musica.mute .on{display:none}.musica.mute .off{display:block}
-.yt-oculto{position:fixed;left:-9999px;top:0;width:200px;height:200px;opacity:0;pointer-events:none}
 
 .intro-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;border:1px solid rgba(242,235,213,.7);background:rgba(20,20,15,.45);color:var(--arena);font-size:1.5rem;line-height:1;padding-left:5px;cursor:pointer;z-index:2;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.intro-play[hidden]{display:none}
 
@@ -700,47 +699,27 @@ body.vest .card{transform:scale(.94);filter:saturate(.8)}
 })();
 </script>
 
-<div class="yt-oculto" aria-hidden="true"><div id="ytMusica"></div></div>
 <button class="musica" id="musica" type="button" hidden aria-label="Silenciar música"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
+<audio id="pista" src="musica.m4a" preload="auto" loop playsinline></audio>
 <script>
-/* Música de fondo: YouTube 53rCO8BsKwU, de 0:45 a 1:30 en bucle */
+/* Música de fondo: pista propia (0:45 a 1:30) en bucle */
 (function(){
-  var ID="53rCO8BsKwU", INI=45, FIN=90;
-  var yt=null, ready=false, quiere=false, silencio=false, vigia=null;
-  var btn=document.getElementById("musica");
+  var a=document.getElementById("pista"), btn=document.getElementById("musica");
+  var quiere=false, silencio=false;
+  a.volume=.75;
   function pinta(){btn.classList.toggle("mute",silencio);btn.setAttribute("aria-label",silencio?"Activar música":"Silenciar música")}
-  function vuelve(){try{yt.seekTo(INI,true);yt.playVideo()}catch(e){}}
-  function suena(){
-    if(!ready||!quiere) return;
-    try{ if(silencio){yt.mute()}else{yt.unMute();yt.setVolume(70)} yt.playVideo() }catch(e){}
-  }
-  window.onYouTubeIframeAPIReady=function(){
-    yt=new YT.Player("ytMusica",{width:200,height:200,videoId:ID,
-      playerVars:{start:INI,end:FIN,controls:0,disablekb:1,playsinline:1,rel:0,fs:0,iv_load_policy:3,modestbranding:1},
-      events:{
-        onReady:function(){ready=true;suena()},
-        onStateChange:function(e){
-          if(e.data===YT.PlayerState.ENDED){vuelve()}
-          if(e.data===YT.PlayerState.PLAYING){clearInterval(vigia);vigia=setInterval(function(){try{if(yt.getCurrentTime()>=FIN-.25)vuelve()}catch(x){}},400)}
-          else{clearInterval(vigia)}
-        },
-        onError:function(){btn.hidden=true}
-      }});
-  };
-  var tag=document.createElement("script"); tag.src="https://www.youtube.com/iframe_api"; tag.async=true;
-  document.head.appendChild(tag);
+  function suena(){ if(!quiere||silencio) return; var p; try{p=a.play()}catch(e){} if(p&&p.catch)p.catch(function(){}) }
   function arranca(){ if(quiere) return; quiere=true; btn.hidden=false; pinta(); suena() }
   ["sello","env"].forEach(function(id){var el=document.getElementById(id); if(el) el.addEventListener("click",arranca)});
   var sobre=document.getElementById("sobre");
-  if(sobre){ sobre.addEventListener("touchend",function(){ if(sobre.classList.contains("rompe")||sobre.hidden) arranca() }) }
+  if(sobre) sobre.addEventListener("touchend",arranca);
   document.addEventListener("click",function(e){ if(!quiere && !e.target.closest("#musica")) arranca() });
   btn.addEventListener("click",function(e){
-    e.stopPropagation();
-    silencio=!silencio; pinta();
-    if(!ready) return;
-    try{ if(silencio){yt.mute()}else{yt.unMute();yt.setVolume(70);yt.playVideo()} }catch(x){}
+    e.stopPropagation(); silencio=!silencio; pinta();
+    if(silencio){a.pause()}else{suena()}
   });
-  document.addEventListener("visibilitychange",function(){ if(!ready||!quiere) return; try{ document.hidden?yt.pauseVideo():(!silencio&&yt.playVideo()) }catch(x){} });
+  a.addEventListener("error",function(){btn.hidden=true});
+  document.addEventListener("visibilitychange",function(){ if(!quiere) return; if(document.hidden)a.pause(); else suena() });
 })();
 </script>
 </body></html>
