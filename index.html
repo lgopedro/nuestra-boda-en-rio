@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Skarlet y Pedro</title>
+<meta name="claude:search" content="Invitación digital de boda para celular: un sobre con sello que se abre, cuenta regresiva, itinerario, mapa del lugar y código de vestimenta. Incluye botones para guardar la fecha en el calendario y agregar el pase al Wallet del teléfono. Estilo papel crema y verde olivo con ilustraciones a mano.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Karla:ital,wght@0,300;0,400;0,600;1,300&display=swap">
 <style>
@@ -52,6 +53,8 @@ p{margin:0}
 .btn:focus-visible,.copy:focus-visible{outline:2px solid var(--olivo);outline-offset:3px}
 .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .btn-row .btn{flex:1 1 180px}
+.wallet svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.btn-row .btn[hidden]{display:none}
 
 /* Itinerario */
 .day{margin-top:30px}
@@ -405,7 +408,9 @@ body.vest .card{transform:scale(.94);filter:saturate(.8)}
       <div><b id="cd-s">—</b><span>seg</span></div>
     </div>
     <div class="btn-row">
-      <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Boda%20de%20Skarlet%20y%20Pedro&amp;dates=20270320T113000Z/20270320T180000Z&amp;location=Rua%20Beira%20Mar%2C%2070%2C%20Chal%C3%A9%20(A)MAR%2C%20Monte%20Alto%2C%20Arraial%20do%20Cabo%20-%20RJ%2C%2028930-000%2C%20Brasil&amp;details=Llegada%208%3A30%2C%20ceremonia%209%3A00%2C%20desayuno%2010%3A00%2C%20paseo%20en%20barco%2012%3A00">Guardar en mi calendario</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Boda%20de%20Skarlet%20y%20Pedro&amp;dates=20270320T113000Z/20270320T180000Z&amp;location=Rua%20Beira%20Mar%2C%2070%2C%20Chal%C3%A9%20(A)MAR%2C%20Monte%20Alto%2C%20Arraial%20do%20Cabo%20-%20RJ%2C%2028930-000%2C%20Brasil&amp;details=Llegada%208%3A30%2C%20ceremonia%209%3A00%2C%20desayuno%2010%3A00%2C%20paseo%20en%20barco%2012%3A00" id="cal">Guardar en mi calendario</a>
+      <a class="btn solid wallet" id="w-apple" hidden href="pase/boda.pkpass"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9.5h18M15 14h3"/></svg>Agregar a Apple Wallet</a>
+      <a class="btn solid wallet" id="w-google" hidden target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9.5h18M15 14h3"/></svg>Agregar a Google Wallet</a>
     </div>
   </section>
 
@@ -710,6 +715,22 @@ body.vest .card{transform:scale(.94);filter:saturate(.8)}
       t.remove();
     }
   }
+  // ---------- Pase de Wallet y calendario según el teléfono ----------
+  var BASE="https://lgopedro.github.io/nuestra-boda-en-rio/";
+  var raiz=location.hostname==="lgopedro.github.io"?"":BASE;
+  var ua=navigator.userAgent||"";
+  var esIOS=/iP(hone|ad|od)/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  var esApple=esIOS||(/Macintosh/.test(ua)&&/Safari/.test(ua)&&!/Chrome|Chromium|Edg|Firefox/.test(ua));
+  var esAndroid=/Android/.test(ua);
+  if(esApple){var cal=document.getElementById("cal");cal.href=raiz+"boda.ics";cal.removeAttribute("target");cal.removeAttribute("rel")}
+  if(window.fetch){
+    fetch(raiz+"pase/wallet.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():{}}).then(function(w){
+      var a=document.getElementById("w-apple"), g=document.getElementById("w-google");
+      if(w.apple&&!esAndroid){a.href=raiz+"pase/"+w.apple;a.hidden=false}
+      if(w.google&&!esIOS){g.href=w.google;g.hidden=false}
+    }).catch(function(){});
+  }
+
   var addrBtn=document.getElementById("copy-addr");
   addrBtn.addEventListener("click",function(){copy("Rua Beira Mar, 70, Chalé (A)MAR, esquina com Rua São Paulo, Monte Alto, Arraial do Cabo - RJ, 28930-000, Brasil",addrBtn,"Copiar dirección")});
 
