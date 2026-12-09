@@ -112,6 +112,12 @@ body.bloqueo{overflow:hidden}
   background:radial-gradient(120% 80% at 50% 38%,#817e56 0%,var(--musgo) 52%,#5d5a3a 100%);color:var(--arena);text-align:center;transition:opacity .9s ease,visibility 0s linear .9s}
 .intro.fuera{opacity:0;visibility:hidden}
 .intro[hidden]{display:none}
+.musica{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid rgba(89,83,54,.35);background:rgba(242,235,213,.88);color:var(--corteza);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(60,50,20,.18);padding:0}
+.musica[hidden]{display:none}
+.musica svg{width:20px;height:20px}
+.musica .off{display:none}.musica.mute .on{display:none}.musica.mute .off{display:block}
+.yt-oculto{position:fixed;left:-9999px;top:0;width:200px;height:200px;opacity:0;pointer-events:none}
+
 .intro-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;border:1px solid rgba(242,235,213,.7);background:rgba(20,20,15,.45);color:var(--arena);font-size:1.5rem;line-height:1;padding-left:5px;cursor:pointer;z-index:2;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.intro-play[hidden]{display:none}
 
 .intro-marco{position:relative;width:min(78vw,340px);aspect-ratio:480/620;border-radius:6px;overflow:hidden;background:#e9dcae;
@@ -694,4 +700,47 @@ body.vest .card{transform:scale(.94);filter:saturate(.8)}
 })();
 </script>
 
+<div class="yt-oculto" aria-hidden="true"><div id="ytMusica"></div></div>
+<button class="musica" id="musica" type="button" hidden aria-label="Silenciar música"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
+<script>
+/* Música de fondo: YouTube 53rCO8BsKwU, de 0:45 a 2:10 en bucle */
+(function(){
+  var ID="53rCO8BsKwU", INI=45, FIN=130;
+  var yt=null, ready=false, quiere=false, silencio=false, vigia=null;
+  var btn=document.getElementById("musica");
+  function pinta(){btn.classList.toggle("mute",silencio);btn.setAttribute("aria-label",silencio?"Activar música":"Silenciar música")}
+  function vuelve(){try{yt.seekTo(INI,true);yt.playVideo()}catch(e){}}
+  function suena(){
+    if(!ready||!quiere) return;
+    try{ if(silencio){yt.mute()}else{yt.unMute();yt.setVolume(70)} yt.playVideo() }catch(e){}
+  }
+  window.onYouTubeIframeAPIReady=function(){
+    yt=new YT.Player("ytMusica",{width:200,height:200,videoId:ID,
+      playerVars:{start:INI,end:FIN,controls:0,disablekb:1,playsinline:1,rel:0,fs:0,iv_load_policy:3,modestbranding:1},
+      events:{
+        onReady:function(){ready=true;suena()},
+        onStateChange:function(e){
+          if(e.data===YT.PlayerState.ENDED){vuelve()}
+          if(e.data===YT.PlayerState.PLAYING){clearInterval(vigia);vigia=setInterval(function(){try{if(yt.getCurrentTime()>=FIN-.25)vuelve()}catch(x){}},400)}
+          else{clearInterval(vigia)}
+        },
+        onError:function(){btn.hidden=true}
+      }});
+  };
+  var tag=document.createElement("script"); tag.src="https://www.youtube.com/iframe_api"; tag.async=true;
+  document.head.appendChild(tag);
+  function arranca(){ if(quiere) return; quiere=true; btn.hidden=false; pinta(); suena() }
+  ["sello","env"].forEach(function(id){var el=document.getElementById(id); if(el) el.addEventListener("click",arranca)});
+  var sobre=document.getElementById("sobre");
+  if(sobre){ sobre.addEventListener("touchend",function(){ if(sobre.classList.contains("rompe")||sobre.hidden) arranca() }) }
+  document.addEventListener("click",function(e){ if(!quiere && !e.target.closest("#musica")) arranca() });
+  btn.addEventListener("click",function(e){
+    e.stopPropagation();
+    silencio=!silencio; pinta();
+    if(!ready) return;
+    try{ if(silencio){yt.mute()}else{yt.unMute();yt.setVolume(70);yt.playVideo()} }catch(x){}
+  });
+  document.addEventListener("visibilitychange",function(){ if(!ready||!quiere) return; try{ document.hidden?yt.pauseVideo():(!silencio&&yt.playVideo()) }catch(x){} });
+})();
+</script>
 </body></html>
