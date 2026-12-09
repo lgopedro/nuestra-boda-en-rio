@@ -1,0 +1,35 @@
+name: Generar pase de Wallet
+
+# Se ejecuta a mano: Actions > "Generar pase de Wallet" > Run workflow.
+# Lee las credenciales de Settings > Secrets and variables > Actions.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pase:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "cryptography>=42" "PyJWT>=2.8"
+      - name: Firmar y generar
+        env:
+          APPLE_PASS_TYPE_ID: ${{ secrets.APPLE_PASS_TYPE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_P12_BASE64: ${{ secrets.APPLE_P12_BASE64 }}
+          APPLE_P12_PASSWORD: ${{ secrets.APPLE_P12_PASSWORD }}
+          GOOGLE_ISSUER_ID: ${{ secrets.GOOGLE_ISSUER_ID }}
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+        run: python pase/generar_pase.py
+      - name: Publicar el pase en la página
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add pase/wallet.json
+          [ -f pase/boda.pkpass ] && git add -f pase/boda.pkpass
+          git diff --cached --quiet && echo "Sin cambios" || (git commit -m "Pase de Wallet actualizado" && git push)
