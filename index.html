@@ -733,7 +733,7 @@ body.vest .card{transform:scale(.94);filter:saturate(.8)}
     fetch(raiz+"pase/wallet.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():{}}).then(function(w){
       var a=document.getElementById("w-apple"), g=document.getElementById("w-google");
       if(w.apple&&!esAndroid){a.href=raiz+"pase/"+w.apple;a.hidden=false}
-      if(w.google&&!esIOS){g.href=w.google;g.hidden=false}
+      if(w.google&&esAndroid){g.href=w.google;g.hidden=false}
     }).catch(function(){});
   }
   if(esIOS&&!navigator.standalone) document.getElementById("a-mano").hidden=false;
