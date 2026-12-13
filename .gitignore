@@ -7,3 +7,4 @@
 credenciales/
 service-account*.json
 *-sa.json
+__pycache__/
