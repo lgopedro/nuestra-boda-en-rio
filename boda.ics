@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skarlet y Pedro//Boda//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:boda-skarlet-pedro-20270320@lgopedro.github.io
+DTSTAMP:20261209T000000Z
+DTSTART:20270320T113000Z
+DTEND:20270320T180000Z
+SUMMARY:Boda de Skarlet y Pedro
+LOCATION:Chalé (A)MAR\, Rua Beira Mar\, 70\, Monte Alto\, Arraial do Cabo - RJ\, 28930-000\, Brasil
+DESCRIPTION:Llegada 8:30 AM\, ceremonia 9:00 AM\, café da manhã 10:00 AM\, paseo en barco 12:00 PM.\nDress code: elegante playero.\nInvitación: https://lgopedro.github.io/nuestra-boda-en-rio/
+URL:https://lgopedro.github.io/nuestra-boda-en-rio/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana es la boda de Skarlet y Pedro
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

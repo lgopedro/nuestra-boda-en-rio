@@ -1,0 +1,10 @@
+# Credenciales: nunca subirlas al repositorio
+*.p12
+*.pem
+*.cer
+*.key
+*.mobileprovision
+credenciales/
+service-account*.json
+*-sa.json
+__pycache__/
