@@ -159,11 +159,11 @@ html.intro-on .sobre-escena,html.intro-on .sobre-escena *,html.intro-on .sobre-e
 .env-wrap{position:relative;width:min(84vw,370px);margin-top:16%}
 .env{position:relative;width:100%;aspect-ratio:7/5;perspective:1200px;cursor:pointer;transform-origin:50% 100%}
 .env-sombra{position:absolute;left:8%;right:8%;bottom:-9%;height:14%;border-radius:50%;background:rgba(40,36,20,.38);filter:blur(12px)}
-.env-fondo{position:absolute;inset:0;background:linear-gradient(#d3c7a4,#ddd2b2);border-radius:6px}
+.env-fondo{position:absolute;inset:0;background:linear-gradient(#b9ad88,#cfc3a0 35%,#ddd2b2);border-radius:6px;box-shadow:inset 0 10px 18px rgba(60,50,20,.18)}
 .carta{position:absolute;left:6%;right:6%;top:6%;bottom:4%;z-index:1;background:var(--papel);border-radius:4px;display:grid;place-items:center;align-content:center;gap:8px;color:var(--corteza);box-shadow:0 1px 0 rgba(89,83,54,.08)}
 .carta img{width:18%;height:auto;opacity:.85}
 .carta span{font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--musgo)}
-.env-frente{position:absolute;inset:0;z-index:2;border-radius:6px;background:linear-gradient(170deg,#f5eedb,var(--arena) 60%,#ebe2c8);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+.env-frente{position:absolute;inset:0;z-index:2;border-radius:6px;background:linear-gradient(170deg,#f5eedb,var(--arena) 60%,#ebe2c8);clip-path:polygon(0 0,50% 44%,100% 0,100% 100%,0 100%)}
 .env-frente::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#e2d8bb,#ece3ca);clip-path:polygon(0 100%,50% 50%,100% 100%)}
 .solapa{position:absolute;left:0;right:0;top:0;height:60%;z-index:3;transform-origin:50% 0;transform-style:preserve-3d}
 .solapa::before,.solapa::after{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -213,22 +213,26 @@ html.intro-on .sobre-escena,html.intro-on .sobre-escena *,html.intro-on .sobre-e
   @keyframes corta{0%{opacity:0;transform:translateX(-115%) rotate(-3deg)}15%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translateX(175%) rotate(-1deg)}}
   .rompe .corte{animation:brilla .75s ease .18s both}
   @keyframes brilla{0%{opacity:1;transform:scaleX(0)}55%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
-  .rompe .cera.aba{transition:transform .5s cubic-bezier(.3,1.4,.5,1) .6s}
-  .rompe .cera.aba{transform:translateY(2px)}
+  /* las dos mitades del sello se separan y se desvanecen: la solapa queda limpia */
+  .rompe .cera.aba{transform:translateY(22%) rotate(7deg);opacity:0;transition:transform .55s cubic-bezier(.4,0,.6,1) .62s,opacity .35s ease .82s}
+  .rompe .cera.arr{transform:translateY(-22%) rotate(-7deg);opacity:0;transition:transform .55s cubic-bezier(.4,0,.6,1) .62s,opacity .35s ease .82s}
+  .rompe .sello{pointer-events:none}
   .rompe .sobre-hint,.rompe .sobre-para{animation:none;opacity:0;transform:translateY(-8px);transition:opacity .4s,transform .4s}
 
   /* 2. la solapa se abre en 3D */
-  .solapa{transition:transform .9s cubic-bezier(.65,0,.3,1),z-index 0s linear}
-  .abre .solapa{transform:rotateX(180deg);z-index:0;transition-delay:0s,.42s}
+  .solapa{transition:transform .85s cubic-bezier(.55,0,.25,1),z-index 0s linear}
+  .solapa::before{transition:filter .85s ease}
+  .abre .solapa{transform:rotateX(180deg);z-index:0;transition-delay:0s,.4s}
+  .abre .solapa::before{filter:brightness(.92)}
 
   /* 3. sale la tarjeta */
   .carta{transition:transform .95s cubic-bezier(.2,.9,.25,1.08),box-shadow .95s}
-  .sale .carta{transform:translateY(-64%);box-shadow:0 18px 30px rgba(40,36,20,.25)}
+  .sale .carta{transform:translateY(-50%);box-shadow:0 18px 30px rgba(40,36,20,.25)}
 
   /* 4. la tarjeta crece y da paso a la invitación */
   .fin .env-wrap{animation:none;transition:transform .9s cubic-bezier(.6,0,.4,1)}
   .fin .env-fondo,.fin .env-frente,.fin .solapa,.fin .env-sombra,.fin .sello{transition:opacity .5s ease,transform .7s cubic-bezier(.6,0,.4,1);opacity:0;transform:translateY(30%)}
-  .fin .carta{transform:translateY(-64%) scale(1.25);opacity:0;transition:transform .8s cubic-bezier(.6,0,.4,1),opacity .6s ease .2s}
+  .fin .carta{transform:translateY(-50%) scale(1.25);opacity:0;transition:transform .8s cubic-bezier(.6,0,.4,1),opacity .6s ease .2s}
 }
 @media (prefers-reduced-motion:reduce){.sobre.fin{transition:opacity .4s ease}}
 
@@ -585,11 +589,11 @@ body.vest .card{transform:scale(.94);filter:saturate(.8)}
     env.classList.remove("arrastra"); env.style.transform="";
     if(!mueve){sobre.classList.add("fin");setTimeout(function(){sobre.hidden=true;muestraEstampita()},420);return}
     sobre.classList.add("rompe");
-    setTimeout(function(){sobre.classList.add("abre")},750);
-    setTimeout(function(){sobre.classList.add("sale")},1600);
-    setTimeout(muestraEstampita,2250);
-    setTimeout(function(){sobre.classList.add("fin")},2600);
-    setTimeout(function(){sobre.hidden=true},3450);
+    setTimeout(function(){sobre.classList.add("abre")},1150);
+    setTimeout(function(){sobre.classList.add("sale")},1950);
+    setTimeout(muestraEstampita,2600);
+    setTimeout(function(){sobre.classList.add("fin")},2950);
+    setTimeout(function(){sobre.hidden=true},3800);
   }
   if(vest){sobre.hidden=true;listo()}else{body.classList.add("bloqueo")}
 
