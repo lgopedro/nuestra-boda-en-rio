@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8">
+<title>Nuestra boda civil | Skarlet &amp; Pedro</title>
+<meta name="description" content="Nos casamos por el civil el 12 de marzo de 2027 en el Registro Civil de Las Condes, Santiago de Chile.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5E1222">
+<link rel="preload" href="../img/fuente-955e73188b.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Italiana&family=Karla:ital,wght@0,300;0,400;0,600;1,300&display=swap">
+<style>
+@font-face{font-family:"BillaMount";src:url(../img/fuente-955e73188b.ttf) format("truetype");font-display:swap}
+/* Misma estructura que la invitación de Río, en burdeo. Lo que falta definir lleva la clase .falta */
+:root{--vino:#5E1222;--vino-osc:#3F0A16;--vino-med:#7C2234;--crema:#F3E9DC;--papel:#FBF6EE;--rosa:#C9A08F;--tinta:#3A2023;--tinta-suave:#75565A;
+  --script:"BillaMount","Italiana",Georgia,serif;--display:"Italiana","Didot","Bodoni 72",Georgia,serif;--body:"Karla","Avenir Next","Segoe UI",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--crema);color:var(--tinta);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+p{margin:0}
+.card{max-width:520px;margin-inline:auto;background:var(--papel);box-shadow:0 0 0 1px rgba(94,18,34,.08)}
+section,footer{padding:56px 24px;position:relative;isolation:isolate;overflow:hidden}
+h2{font-family:var(--display);font-weight:400;font-size:2.1rem;line-height:1.1;margin:0 0 6px;text-wrap:balance;color:var(--vino)}
+.eyebrow{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--vino-med);font-weight:600;margin:0 0 10px}
+.lead{color:var(--tinta-suave);max-width:36ch}
+.falta{display:inline-block;border:1px dashed currentColor;border-radius:4px;padding:3px 9px;font:600 .74rem/1.5 var(--body);letter-spacing:.04em;color:var(--vino-med)}
+/*INICIO-CSS*/
+/* Cuenta regresiva */
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px;text-align:center}
+.count div{background:var(--crema);border-radius:4px;padding:14px 4px 10px}
+.count b{display:block;font-family:var(--display);font-weight:400;font-size:2.1rem;line-height:1;color:var(--vino);font-variant-numeric:tabular-nums}
+.count span{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--tinta-suave)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;font:600 .9rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid var(--vino);color:var(--vino);background:transparent;cursor:pointer;transition:transform .2s ease}
+.btn.solid{background:var(--vino);color:var(--papel)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,.copy:focus-visible{outline:2px solid var(--vino-med);outline-offset:3px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn-row .btn{flex:1 1 180px}
+/* Itinerario */
+.day{margin-top:30px}
+.day-label{display:flex;align-items:baseline;gap:10px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--vino-med);font-weight:600;margin-bottom:6px}
+.day-label::after{content:"";flex:1;height:1px;background:var(--rosa);opacity:.6}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:86px 22px 1fr;gap:0 12px;align-items:start}
+.timeline .hora{text-align:right;padding-top:12px;font-family:var(--display);font-size:1.45rem;line-height:1.2;color:var(--vino)}
+.rail{position:relative;align-self:stretch}
+.rail::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--rosa);opacity:.7}
+.timeline li:first-child .rail::before{top:22px}
+.timeline li:last-child .rail::before{bottom:auto;height:22px}
+.rail i{position:absolute;left:50%;top:18px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:var(--papel);border:1px solid var(--vino)}
+.timeline li.main .rail i{background:var(--vino);width:15px;height:15px;margin-left:-7.5px;top:16px}
+.ev{padding:12px 0 22px;min-width:0}
+.ev h3{margin:0;font-size:1.06rem;font-weight:600}
+.ev p{color:var(--tinta-suave);font-size:.95rem}
+/* Lugar */
+.map{margin-top:24px;border-radius:6px;overflow:hidden;background:var(--crema);border:1px solid rgba(201,160,143,.6)}
+.map svg{display:block;width:100%;height:auto}
+.addr{padding:16px 18px 18px;border-top:1px solid rgba(201,160,143,.6)}
+.addr strong{display:block;font-family:var(--display);font-weight:400;font-size:1.5rem;color:var(--vino);line-height:1.2}
+.addr p{font-size:.92rem;color:var(--tinta-suave)}
+.addr .falta{margin-top:8px}
+.copy{display:block;margin-top:10px;background:none;border:0;padding:6px 0;color:var(--vino-med);font:600 .8rem var(--body);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+/* Dress code y pie */
+.dress{background:var(--vino);color:var(--crema)}
+.dress h2,.dress .eyebrow,.dress .lead,.dress .falta{color:var(--crema)}
+.dress .falta{margin-top:18px}
+footer{background:var(--vino-osc);color:var(--crema);text-align:center;padding:48px 24px 56px}
+footer .logo{display:block;height:150px;width:auto;margin:0 auto 26px;filter:brightness(0) invert(1);opacity:.9}
+footer p{font-size:.85rem;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+footer p.gracias{max-width:30ch;margin:0 auto 14px;font-size:1.02rem;font-weight:300;line-height:1.7;letter-spacing:0;text-transform:none;opacity:.95;text-wrap:balance}
+footer p.firma{margin:0 0 30px;font-family:var(--display);font-size:1.25rem;letter-spacing:.02em;text-transform:none;opacity:.95}
+/* Ilustraciones */
+.deco{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.deco img{position:absolute;height:auto;max-width:none;opacity:.13}
+.dress .deco img{filter:brightness(0) invert(1);opacity:.2}
+/* Revelado al hacer scroll */
+html.mo .r{opacity:0;transform:translateY(22px);transition:opacity .9s ease var(--d,0s),transform 1s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+html.mo .r.v{opacity:1;transform:none}
+</style></head><body>
+<main class="card">
+<!--INICIO-HTML-->
+  <section aria-labelledby="t-cuenta">
+    <div class="deco" aria-hidden="true"><img src="../img/img-93ae389488.png" alt="" style="width:88px;top:34px;right:14px;transform:rotate(8deg)"></div>
+    <p class="eyebrow">Faltan</p>
+    <h2 id="t-cuenta">Cuenta regresiva</h2>
+    <div class="count">
+      <div><b id="cd-d">—</b><span>días</span></div><div><b id="cd-h">—</b><span>horas</span></div>
+      <div><b id="cd-m">—</b><span>min</span></div><div><b id="cd-s">—</b><span>seg</span></div>
+    </div>
+    <div class="btn-row"><a class="btn" id="cal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Boda%20civil%20de%20Skarlet%20y%20Pedro&amp;dates=20270312/20270313&amp;location=Registro%20Civil%20Las%20Condes%2C%20Santiago%2C%20Chile">Guardar en mi calendario</a></div>
+  </section>
+
+  <section aria-labelledby="t-itin" style="padding-top:8px">
+    <div class="deco" aria-hidden="true"><img src="../img/img-63bb44a317.png" alt="" style="width:128px;top:0;right:-6px"></div>
+    <p class="eyebrow">Itinerario</p>
+    <h2 id="t-itin">El día del sí</h2>
+    <div class="day">
+      <div class="day-label">Viernes 12 de marzo</div>
+      <ol class="timeline">
+        <li><div class="hora"><span class="falta">Hora por confirmar</span></div><span class="rail"><i></i></span>
+          <div class="ev"><h3>Llegada de invitados</h3><p>Por favor llega puntual para acompañarnos desde el comienzo.</p></div></li>
+        <li class="main"><div class="hora"><span class="falta">Hora por confirmar</span></div><span class="rail"><i></i></span>
+          <div class="ev"><h3>Ceremonia civil</h3><p>El momento en que firmamos y nos decimos que sí.</p></div></li>
+        <li><div class="hora"><span class="falta">Por confirmar</span></div><span class="rail"><i></i></span>
+          <div class="ev"><h3>Celebración</h3><p>Si habrá, dónde y a qué hora.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-lugar" style="padding-top:8px">
+    <p class="eyebrow">Dónde</p>
+    <h2 id="t-lugar">Registro Civil Las Condes</h2>
+    <p class="lead">En Las Condes, Santiago de Chile.</p>
+    <div class="map">
+      <svg viewBox="0 0 400 200" role="img" aria-label="Ilustración de Santiago con la cordillera de los Andes de fondo">
+        <rect width="400" height="200" fill="#F3E9DC"/>
+        <circle cx="316" cy="52" r="20" fill="#C9A08F" opacity=".55"/>
+        <path d="M0 128 L52 74 L84 102 L138 40 L188 98 L226 64 L282 116 L330 82 L400 130 V200 H0Z" fill="#7C2234" opacity=".3"/>
+        <path d="M138 40 L118 63 L132 58 L141 68 L150 56 L162 68Z" fill="#FBF6EE"/>
+        <path d="M226 64 L211 79 L223 76 L231 84 L243 80Z" fill="#FBF6EE"/>
+        <path d="M0 152 C80 128 150 150 220 142 S340 132 400 148 V200 H0Z" fill="#7C2234" opacity=".45"/>
+        <g fill="#5E1222"><path d="M22 134h22v66H22zM50 112h20v88H50zM78 142h28v58H78zM292 120h20v80h-20zM318 142h26v58h-26zM350 104h18v96h-18zM374 136h26v64h-26z"/></g>
+        <g transform="translate(200 184)"><path d="M0 0C-15-20-20-30-20-40a20 20 0 0 1 40 0C20-30 15-20 0 0Z" fill="#3F0A16"/><path d="M0-30c-6-5-9-8-9-12a4.6 4.6 0 0 1 9-2 4.6 4.6 0 0 1 9 2c0 4-3 7-9 12Z" fill="#F3E9DC"/></g>
+        <path d="M0 192H400V200H0Z" fill="#3F0A16"/>
+      </svg>
+      <div class="addr">
+        <strong>Av. Padre Hurtado Sur 875</strong>
+        <p>Mall Los Dominicos, Las Condes, Santiago, Chile</p>
+        <span class="falta">Dirección por confirmar</span>
+        <button class="copy" type="button" id="copy">Copiar dirección</button>
+        <div class="btn-row" style="margin-top:12px">
+          <a class="btn solid" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Registro%20Civil%2C%20Av.%20Padre%20Hurtado%20Sur%20875%2C%20Las%20Condes%2C%20Chile">Abrir en Google Maps</a>
+          <a class="btn" target="_blank" rel="noopener" href="https://waze.com/ul?q=Av.%20Padre%20Hurtado%20Sur%20875%20Las%20Condes&amp;navigate=yes">Ir con Waze</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dress" aria-labelledby="t-dress">
+    <div class="deco" aria-hidden="true"><img src="../img/img-b67b63a6b7.png" alt="" style="width:140px;bottom:20px;right:-14px"></div>
+    <p class="eyebrow">Dress code</p>
+    <h2 id="t-dress">Cómo venir</h2>
+    <span class="falta">Código de vestimenta por confirmar</span>
+  </section>
+
+  <footer>
+    <img class="logo" src="../img/img-a15472a630.png" alt="Monograma de Skarlet y Pedro">
+    <p class="gracias">Gracias por acompañarnos en este camino y por ser parte de nuestra historia.</p>
+    <p class="firma">Con cariño, Skarlet y Pedro</p>
+    <p>12 · 03 · 2027 · Santiago de Chile</p>
+  </footer>
+</main>
+<script>
+(function(){
+  var root=document.documentElement;
+  var mueve=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(mueve&&"IntersectionObserver" in window){
+    root.classList.add("mo");
+    var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("v");ob.unobserve(e.target)}})},{threshold:.12});
+    var grupos=new Map();
+    document.querySelectorAll("section .eyebrow,section h2,section .lead,.count>div,section>.btn-row,.day-label,.timeline li,.map,.dress .falta,footer .logo,footer p").forEach(function(el){
+      var g=el.closest("section,footer"),n=grupos.get(g)||0;grupos.set(g,n+1);
+      el.classList.add("r");el.style.setProperty("--d",Math.min(n,6)*.08+"s");ob.observe(el);
+    });
+  }
+  // Inicio del 12 de marzo en Chile (UTC-3). Al confirmar la hora, sumarla aquí.
+  var meta=Date.UTC(2027,2,12,3,0,0);
+  function pon(id,v){document.getElementById(id).textContent=v}
+  function dos(n){return String(n).padStart(2,"0")}
+  function tic(){var s=Math.floor(Math.max(0,meta-Date.now())/1000);pon("cd-d",Math.floor(s/86400));pon("cd-h",dos(Math.floor(s%86400/3600)));pon("cd-m",dos(Math.floor(s%3600/60)));pon("cd-s",dos(s%60))}
+  tic();setInterval(tic,1000);
+  var b=document.getElementById("copy");
+  b.addEventListener("click",function(){
+    navigator.clipboard.writeText("Av. Padre Hurtado Sur 875, Mall Los Dominicos, Las Condes, Santiago, Chile").then(function(){b.textContent="Copiado";setTimeout(function(){b.textContent="Copiar dirección"},1800)}).catch(function(){});
+  });
+})();
+</script>
+</body></html>
